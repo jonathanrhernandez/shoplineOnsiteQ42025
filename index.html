@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHOPLINE Strategy Sync: Status Update</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Setting the default font to Inter and applying a professional light background */
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8f8f8; /* Soft white background */
+        color: #1e293b; /* Dark gray text */
+        line-height: 1.6;
+      }
+      .section-card {
+        background-color: #ffffff; /* White card background */
+        border: 1px solid #e5e7eb; /* Light border */
+        border-radius: 16px;
+        padding: 3rem;
+        margin-bottom: 3rem;
+        min-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        /* PowerPoint-style shadow */
+        box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      }
+      .highlight {
+        color: #1d4ed8; /* Darker Blue for professional highlight */
+        font-weight: 600;
+      }
+      /* Custom list style for Achievements */
+      .achievement-list li {
+        position: relative;
+        padding-left: 2rem;
+        margin-bottom: 1rem;
+      }
+      .achievement-list li::before {
+        content: "✅"; /* Success icon */
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 1.25rem;
+      }
+      /* Custom list style for Blockers - Using a stop sign for higher visibility */
+      .blocker-list li {
+        position: relative;
+        padding-left: 2rem;
+        margin-bottom: 1rem;
+      }
+      .blocker-list li::before {
+        content: "🛑"; /* Stop sign icon */
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 1.25rem;
+      }
+      /* Removed .proposal-item as we use cards now */
+      .cta-card {
+        border: 1px solid #1d4ed8;
+        border-radius: 8px;
+        padding: 1.5rem;
+        background-color: #eef4ff; /* Very light blue background */
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      .cta-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 20px rgba(29, 78, 216, 0.1);
+      }
+      /* Style for the original "Top Item Contributors" list in Blockers */
+      .item-contributor-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem 1.5rem;
+      }
+      .item-contributor-list div {
+        display: flex;
+        justify-content: space-between;
+        padding-bottom: 0.25rem;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .item-contributor-list div:nth-child(2n) {
+        border-left: 1px solid #e5e7eb;
+        padding-left: 1.5rem;
+      }
+      /* Executive presentation enhancements */
+      .executive-highlight {
+        background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+        color: white;
+        padding: 1rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+      }
+      .critical-alert {
+        animation: pulse 2s infinite;
+        border: 2px solid #ef4444;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.8;
+        }
+      }
+      .decision-card {
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+      .decision-card:hover {
+        border-color: #1d4ed8;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(29, 78, 216, 0.15);
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "primary-blue": "#1d4ed8" /* Used for highlights and titles */,
+              "light-bg": "#f8f8f8" /* Main background */,
+              "card-bg": "#ffffff" /* Card background */,
+              "dark-text": "#1e293b" /* Main text color */,
+            },
+          },
+        },
+      };
+      // Function to copy text to clipboard (required for iFrame compatibility)
+      function copyToClipboard(text) {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+
+        const messageBox = document.getElementById("messageBox");
+        messageBox.textContent = "Text copied to clipboard!";
+        messageBox.classList.remove("hidden");
+        setTimeout(() => {
+          messageBox.classList.add("hidden");
+        }, 3000);
+      }
+    </script>
+
+    <!-- Global Message Box -->
+    <div
+      id="messageBox"
+      class="hidden fixed bottom-5 right-5 bg-green-600 text-white p-3 rounded-lg shadow-xl transition-opacity duration-300"
+    >
+      Message will appear here.
+    </div>
+
+    <!-- Main Content Container - PowerPoint Style -->
+    <div class="max-w-6xl mx-auto p-2">
+      <!-- SLIDE 1: Title Slide -->
+      <div class="section-card text-center">
+        <div class="flex-1 flex flex-col justify-center">
+          <h1 class="text-6xl font-extrabold mb-6 text-primary-blue">
+            SHOPLINE Strategy Sync
+          </h1>
+          <h2 class="text-4xl font-light text-gray-700 mb-8">
+            Tactical Initiatives & Status Update
+          </h2>
+          <div
+            class="bg-primary-blue/10 p-6 rounded-lg border border-primary-blue/20 inline-block mx-auto"
+          >
+            <p class="text-2xl text-gray-600 font-medium">
+              Presented by Arkus Team
+            </p>
+            <p class="text-xl text-primary-blue font-semibold mt-2">
+              Sprints 1-5 | Q4 Focus
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 2: Executive Summary -->
+      <div class="section-card">
+        <h3 class="text-4xl font-bold mb-8 text-center text-dark-text">
+          📊 Executive Summary: Current Status
+        </h3>
+
+        <!-- Status Overview -->
+        <div
+          class="bg-gradient-to-r from-blue-50 to-green-50 p-8 rounded-lg border border-blue-200 mb-8"
+        >
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <h4 class="text-2xl font-bold text-primary-blue mb-4">
+                ✅ What We Have
+              </h4>
+              <ul class="space-y-3 text-lg">
+                <li class="flex items-center">
+                  <span class="text-green-600 mr-3 text-2xl">✓</span> 4 sprints
+                  completed (8 weeks)
+                </li>
+                <li class="flex items-center">
+                  <span class="text-green-600 mr-3 text-2xl">✓</span> 21 tickets
+                  delivered
+                </li>
+                <li class="flex items-center">
+                  <span class="text-green-600 mr-3 text-2xl">✓</span> 52 user
+                  stories defined
+                </li>
+                <li class="flex items-center">
+                  <span class="text-green-600 mr-3 text-2xl">✓</span> 2 major
+                  integrations deployed
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-2xl font-bold text-orange-600 mb-4">
+                📈 Areas for Improvement
+              </h4>
+              <ul class="space-y-3 text-lg">
+                <li class="flex items-center">
+                  <span class="text-orange-600 mr-3 text-2xl">📊</span> 63
+                  active tasks vs 3 resources
+                </li>
+                <li class="flex items-center">
+                  <span class="text-orange-600 mr-3 text-2xl">🔗</span> Process
+                  coordination needs optimization
+                </li>
+                <li class="flex items-center">
+                  <span class="text-orange-600 mr-3 text-2xl">📋</span> Q4
+                  priorities need clarification
+                </li>
+                <li class="flex items-center">
+                  <span class="text-orange-600 mr-3 text-2xl">💬</span>
+                  Communication bottlenecks
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Metrics Dashboard -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          <div
+            class="p-6 bg-green-500/10 rounded-lg border border-green-500/30"
+          >
+            <p class="text-5xl font-extrabold text-green-700 mb-2">21</p>
+            <p class="text-lg text-gray-700 font-semibold">Delivered</p>
+          </div>
+          <div class="p-6 bg-blue-500/10 rounded-lg border border-blue-500/30">
+            <p class="text-5xl font-extrabold text-blue-700 mb-2">52</p>
+            <p class="text-lg text-gray-700 font-semibold">Ready to Dev</p>
+          </div>
+          <div class="p-6 bg-red-500/10 rounded-lg border border-red-500/30">
+            <p class="text-5xl font-extrabold text-red-700 mb-2">63</p>
+            <p class="text-lg text-gray-700 font-semibold">In Pipeline</p>
+          </div>
+          <div
+            class="p-6 bg-orange-500/10 rounded-lg border border-orange-500/30"
+          >
+            <p class="text-5xl font-extrabold text-orange-700 mb-2">3</p>
+            <p class="text-lg text-gray-700 font-semibold">Team Size</p>
+          </div>
+        </div>
+
+        <div class="mt-8 p-6 bg-blue-50 border border-blue-200 rounded-lg">
+          <p class="text-center font-semibold text-blue-700 text-lg">
+            📊 <strong>Key Insight:</strong> Current 21:1 ratio requires
+            strategic resource planning for Q4 delivery
+          </p>
+        </div>
+      </div>
+
+      <!-- SLIDE 3: Key Achievements -->
+      <div class="section-card">
+        <h3 class="text-4xl font-bold mb-8 text-center text-green-600">
+          ✅ Key Achievements (Sprints 1-4)
+        </h3>
+
+        <!-- Completed Deliverables -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+          <div class="p-6 bg-green-50 rounded-lg border border-green-200">
+            <h4 class="font-bold text-green-700 mb-4 text-xl">🚀 Deployed</h4>
+            <ul class="text-lg space-y-2">
+              <li>• EGG Store Front (Complete)</li>
+              <li>• SENSATE Blog Optimization</li>
+            </ul>
+          </div>
+          <div class="p-6 bg-blue-50 rounded-lg border border-blue-200">
+            <h4 class="font-bold text-blue-700 mb-4 text-xl">
+              📋 Ready for Development
+            </h4>
+            <p class="text-lg">
+              <strong>52 User Stories</strong> across 8 integrations
+            </p>
+            <p class="text-sm text-gray-600 mt-2">
+              Vinoshipper (10), CIN7 (9), Dropship (8), Wineshipper (8), Numeral
+              (7), OrderDesk (5), Snowball (3), GIVZ (2)
+            </p>
+          </div>
+        </div>
+
+        <!-- Near-Complete with Blockers -->
+        <div class="p-6 bg-yellow-50 rounded-lg border border-yellow-200">
+          <h4 class="font-bold text-yellow-700 mb-4 text-xl">
+            ⚠️ Near-Complete (90%+) with Blockers
+          </h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-lg">
+            <div>
+              <p class="font-semibold text-xl">Quickbooks Integration</p>
+              <p class="text-green-600 text-lg">✓ Core flow complete</p>
+              <p class="text-red-600 text-lg">
+                ⚠ Product deletion sync failing
+              </p>
+            </div>
+            <div>
+              <p class="font-semibold text-xl">Printful Integration</p>
+              <p class="text-green-600 text-lg">✓ Order sync implemented</p>
+              <p class="text-red-600 text-lg">⚠ Catalog sync blocked</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 4: Key Challenges -->
+      <div class="section-card">
+        <h3 class="text-3xl font-bold mb-6 text-center text-orange-600">
+          📋 Key Challenges & Opportunities
+        </h3>
+        <p class="text-gray-600 mb-6 text-center">
+          Key areas requiring attention to optimize Q4 delivery and team
+          efficiency.
+        </p>
+
+        <!-- Simplified Challenges Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-4 bg-blue-50 rounded-lg border border-blue-200">
+            <h4 class="font-bold text-blue-700 mb-3 text-lg">
+              📊 Resource Planning
+            </h4>
+            <p class="text-sm text-gray-700 mb-2">
+              63 active tasks vs 3 team members
+            </p>
+            <p class="text-sm text-blue-600">
+              Opportunity for strategic resource allocation
+            </p>
+          </div>
+
+          <div class="p-4 bg-orange-50 rounded-lg border border-orange-200">
+            <h4 class="font-bold text-orange-700 mb-3 text-lg">
+              🔗 Process Optimization
+            </h4>
+            <p class="text-sm text-gray-700 mb-2">
+              Process coordination needs streamlining
+            </p>
+            <p class="text-sm text-orange-600">
+              Opportunity to streamline coordination
+            </p>
+          </div>
+
+          <div class="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+            <h4 class="font-bold text-yellow-700 mb-3 text-lg">
+              📋 Scope Definition
+            </h4>
+            <p class="text-sm text-gray-700 mb-2">
+              Q4 priorities need clear definition
+            </p>
+            <p class="text-sm text-yellow-600">
+              Opportunity for focused delivery
+            </p>
+          </div>
+
+          <div class="p-4 bg-purple-50 rounded-lg border border-purple-200">
+            <h4 class="font-bold text-purple-700 mb-3 text-lg">
+              💬 Communication
+            </h4>
+            <p class="text-sm text-gray-700 mb-2">
+              Communication channels need setup
+            </p>
+            <p class="text-sm text-purple-600">
+              Opportunity for better collaboration
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 5: Strategic Decisions -->
+      <div class="section-card">
+        <h3 class="text-3xl font-bold mb-6 text-center text-primary-blue">
+          🎯 Strategic Decisions for Q4 Success
+        </h3>
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+          <p class="text-center font-semibold text-blue-700 text-lg">
+            📅 <strong>Recommended Timeline:</strong> These decisions will
+            optimize Q4 delivery and team efficiency
+          </p>
+        </div>
+
+        <!-- 3-COLUMN CALL TO ACTION GRID -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- DECISION 1: Resource & Scope -->
+          <div
+            class="cta-card decision-card bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-300 p-4"
+          >
+            <div class="text-3xl mb-3">📊</div>
+            <h4 class="text-lg font-extrabold mb-3 text-blue-700">
+              Resource Strategy
+            </h4>
+            <div class="bg-white p-3 rounded border mb-3">
+              <p class="text-sm font-bold text-blue-600 mb-2">Options:</p>
+              <ul class="text-sm space-y-1">
+                <li>• Increase team size</li>
+                <li>• Reduce scope</li>
+                <li>• Extend timeline</li>
+              </ul>
+            </div>
+            <div class="bg-blue-100 p-2 rounded text-sm">
+              <strong>Action:</strong> Define Q4 scope
+            </div>
+          </div>
+
+          <!-- DECISION 2: Delegation -->
+          <div
+            class="cta-card decision-card bg-gradient-to-br from-orange-50 to-yellow-50 border-orange-300 p-4"
+          >
+            <div class="text-3xl mb-3">🔗</div>
+            <h4 class="text-lg font-extrabold mb-3 text-orange-700">
+              Process Optimization
+            </h4>
+            <div class="bg-white p-3 rounded border mb-3">
+              <p class="text-sm font-bold text-orange-600 mb-2">Actions:</p>
+              <ul class="text-sm space-y-1">
+                <li>• Delegate requirements</li>
+                <li>• Grant direct access</li>
+                <li>• Establish escalation</li>
+              </ul>
+            </div>
+            <div class="bg-orange-100 p-2 rounded text-sm">
+              <strong>Impact:</strong> Streamlines coordination
+            </div>
+          </div>
+
+          <!-- DECISION 3: Communication -->
+          <div
+            class="cta-card decision-card bg-gradient-to-br from-green-50 to-emerald-50 border-green-300 p-4"
+          >
+            <div class="text-3xl mb-3">💬</div>
+            <h4 class="text-lg font-extrabold mb-3 text-green-700">
+              Communication Setup
+            </h4>
+            <div class="bg-white p-3 rounded border mb-3">
+              <p class="text-sm font-bold text-green-600 mb-2">Setup:</p>
+              <ul class="text-sm space-y-1">
+                <li>• @shopline.com emails</li>
+                <li>• Slack workspace</li>
+                <li>• Contact lists</li>
+              </ul>
+            </div>
+            <div class="bg-green-100 p-2 rounded text-sm">
+              <strong>Priority:</strong> High
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
